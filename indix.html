@@ -1,0 +1,1500 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الجمل المتكاملة - الاستنطاق والحسابات الثلاثة</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f1e8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: #fffef9;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(139, 69, 19, 0.1);
+            padding: 30px;
+            overflow: hidden;
+            border: 1px solid #e6d9c5;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #8b4513;
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+        }
+        
+        h1 {
+            color: #fff;
+            margin-top: 0;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .description {
+            background: linear-gradient(to left, #f9f3e9, #f5efe0);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-right: 6px solid #8b4513;
+            box-shadow: 0 4px 8px rgba(139, 69, 19, 0.1);
+        }
+        
+        .description h2 {
+            color: #8b4513;
+            margin-top: 0;
+            border-bottom: 2px solid #d4a762;
+            padding-bottom: 10px;
+        }
+        
+        .methods-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .method-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e6d9c5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .method-box h3 {
+            color: #8b4513;
+            margin-top: 0;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d4a762;
+        }
+        
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e6d9c5;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 1px solid #7a3c10;
+        }
+        
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e6d9c5;
+            transition: all 0.3s ease;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #fcf9f2;
+        }
+        
+        tr:hover {
+            background-color: #f5efe0;
+        }
+        
+        .arabic-letter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #8b4513;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .calculator {
+            background: linear-gradient(to left, #f9f3e9, #f5efe0);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+            border-right: 6px solid #8b4513;
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.1);
+        }
+        
+        .calculator h2 {
+            color: #8b4513;
+            margin-top: 0;
+            border-bottom: 2px solid #d4a762;
+            padding-bottom: 10px;
+        }
+        
+        .input-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        input[type="text"], input[type="number"] {
+            flex: 1;
+            min-width: 300px;
+            padding: 15px;
+            border: 2px solid #d4a762;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            background-color: white;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #8b4513;
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #a0522d 0%, #8b4513 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #2d5a8b 0%, #3a6ca8 100%);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #3a6ca8 0%, #2d5a8b 100%);
+            transform: translateY(-2px);
+        }
+        
+        .btn-tertiary {
+            background: linear-gradient(135deg, #666 0%, #888 100%);
+            color: white;
+        }
+        
+        .btn-tertiary:hover {
+            background: linear-gradient(135deg, #888 0%, #666 100%);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+            transform: translateY(-2px);
+        }
+        
+        .result {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 3px solid #d4a762;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-top: 25px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: inset 0 0 10px rgba(212, 167, 98, 0.2);
+        }
+        
+        .result-value {
+            font-size: 2.8rem;
+            color: #8b4513;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .letters-breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .letter-item {
+            background: linear-gradient(135deg, #f5efe0 0%, #f9f3e9 100%);
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+            border: 1px solid #d4a762;
+            transition: all 0.3s;
+        }
+        
+        .letter-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(139, 69, 19, 0.2);
+        }
+        
+        .letter-char {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 5px;
+        }
+        
+        .letter-value {
+            font-size: 1rem;
+            color: #666;
+            background: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .calculation-steps {
+            background-color: #f9f3e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            text-align: right;
+            border-right: 4px solid #8b4513;
+        }
+        
+        .converter-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .converter-box {
+            background: linear-gradient(to left, #e6f2ff, #d9e9ff);
+            padding: 25px;
+            border-radius: 12px;
+            border-right: 6px solid #2d5a8b;
+            box-shadow: 0 4px 12px rgba(45, 90, 139, 0.1);
+        }
+        
+        .converter-box h3 {
+            color: #2d5a8b;
+            margin-top: 0;
+            border-bottom: 2px solid #3a6ca8;
+            padding-bottom: 10px;
+        }
+        
+        .method-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .method-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 2px solid #8b4513;
+            background: white;
+            color: #8b4513;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .method-btn.active {
+            background: #8b4513;
+            color: white;
+        }
+        
+        .method-btn:hover:not(.active) {
+            background: #f5efe0;
+        }
+        
+        .examples {
+            background-color: #f5efe0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-right: 4px solid #8b4513;
+        }
+        
+        .examples h3 {
+            color: #8b4513;
+            margin-top: 0;
+        }
+        
+        .example-item {
+            cursor: pointer;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .example-item:hover {
+            background-color: #e6d9c5;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e6d9c5;
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e6d9c5;
+            text-align: center;
+        }
+        
+        .result-card h4 {
+            color: #8b4513;
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #d4a762;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+            }
+            
+            .arabic-letter {
+                font-size: 1.5rem;
+            }
+            
+            .input-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            input[type="text"], input[type="number"] {
+                min-width: auto;
+            }
+            
+            .button-group {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .result-value {
+                font-size: 2.2rem;
+            }
+            
+            .converter-container, .methods-container, .tables-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 حاسبة الجمل المتكاملة</h1>
+            <p>الاستنطاق والحسابات الثلاثة (الكبير، الأوسط، الصغير)</p>
+        </header>
+        
+        <section class="description">
+            <h2>📜 نظام حساب الجمل الشامل</h2>
+            <p>هذه الحاسبة المتطورة تتيح لك:</p>
+            <ul>
+                <li>🔢 <strong>استنطاق الأرقام</strong>: تحويل الأرقام إلى حروف حساب الجمل (مثال: 11 = إي، 14 = دي، 111 = ألق)</li>
+                <li>🧮 <strong>الحسابات الثلاثة</strong>: حساب القيمة بثلاث طرق: الكبير، الأوسط، والصغير</li>
+                <li>🔤 <strong>تحويل الكلمات إلى أرقام</strong>: حسب الطريقة المختارة</li>
+                <li>🔄 <strong>تحويل ثنائي الاتجاه</strong>: من رقم إلى كلمة والعكس</li>
+                <li>📊 <strong>مقارنة النتائج</strong>: عرض النتائج بالطرق الثلاث معاً</li>
+            </ul>
+        </section>
+        
+        <div class="methods-container">
+            <div class="method-box">
+                <h3>📏 الحساب الكبير (الأبجدي)</h3>
+                <p>النظام التقليدي الكامل حيث لكل حرف قيمة ثابتة من 1 إلى 1000</p>
+                <div style="font-size: 1.3rem; color: #8b4513; text-align: center; margin-top: 10px;">
+                    مثال: محمد = م(40) + ح(8) + م(40) + د(4) = 92
+                </div>
+            </div>
+            
+            <div class="method-box">
+                <h3>📐 الحساب الأوسط</h3>
+                <p>نظام وسطي حيث الحروف تتكرر قيمها كل 10 أحرف</p>
+                <div style="font-size: 1.3rem; color: #8b4513; text-align: center; margin-top: 10px;">
+                    أ,ب,ج,د,هـ = 1,2,3,4,5<br>
+                    و,ز,ح,ط,ي = 1,2,3,4,5
+                </div>
+            </div>
+            
+            <div class="method-box">
+                <h3>📏 الحساب الصغير (الأصغر)</h3>
+                <p>نظام مختصر حيث الحروف تتكرر قيمها كل 9 أحرف</p>
+                <div style="font-size: 1.3rem; color: #8b4513; text-align: center; margin-top: 10px;">
+                    أ=1, ب=2, ج=3, د=4, هـ=5<br>
+                    و=6, ز=7, ح=8, ط=9, ي=1
+                </div>
+            </div>
+        </div>
+        
+        <div class="converter-container">
+            <!-- محول الكلمات إلى أرقام -->
+            <div class="converter-box">
+                <h3>🔤 تحويل الكلمات إلى أرقام</h3>
+                <p>أدخل كلمة أو نصاً عربياً لحساب قيمته بطرق الحساب المختلفة:</p>
+                
+                <div class="method-selector">
+                    <button class="method-btn active" data-method="big">الكبير</button>
+                    <button class="method-btn" data-method="medium">الأوسط</button>
+                    <button class="method-btn" data-method="small">الصغير</button>
+                </div>
+                
+                <div class="input-section">
+                    <input type="text" id="wordInput" placeholder="أدخل كلمة أو نص عربي...">
+                </div>
+                
+                <div class="button-group">
+                    <button id="calculateBtn" class="btn-primary">احسب القيمة</button>
+                    <button id="calculateAllBtn" class="btn-secondary">احسب بالطرق الثلاث</button>
+                </div>
+                
+                <div class="result" id="wordResult">
+                    <div>🔢 اختر طريقة وأدخل نصاً</div>
+                </div>
+            </div>
+            
+            <!-- محول الأرقام إلى كلمات -->
+            <div class="converter-box">
+                <h3>🔢 استنطاق الأرقام (تحويل الأرقام إلى حروف)</h3>
+                <p>أدخل رقماً للعثور على الحروف/الكلمات التي تساويه:</p>
+                
+                <div class="method-selector">
+                    <button class="method-btn active" data-method-num="big">الكبير</button>
+                    <button class="method-btn" data-method-num="medium">الأوسط</button>
+                    <button class="method-btn" data-method-num="small">الصغير</button>
+                </div>
+                
+                <div class="input-section">
+                    <input type="number" id="numberInput" placeholder="أدخل رقماً (مثال: 11 أو 283)...">
+                </div>
+                
+                <div class="button-group">
+                    <button id="convertNumberBtn" class="btn-success">استنطق الرقم</button>
+                    <button id="findAllMethodsBtn" class="btn-secondary">ابحث بالطرق الثلاث</button>
+                </div>
+                
+                <div class="result" id="numberResult">
+                    <div>🔤 أدخل رقماً للاستنطاق</div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="examples">
+            <h3>💡 أمثلة توضيحية للاستنطاق (اضغط لتجربتها):</h3>
+            <div class="example-item" onclick="testNumber(11, 'big')">الرقم 11 → "إي" (أ=1 + ي=10) - كبير</div>
+            <div class="example-item" onclick="testNumber(14, 'big')">الرقم 14 → "دي" (د=4 + ي=10) - كبير</div>
+            <div class="example-item" onclick="testNumber(111, 'big')">الرقم 111 → "ألق" (أ=1 + ل=30 + ق=80) - كبير</div>
+            <div class="example-item" onclick="testNumber(283, 'big')">الرقم 283 → "جفر" (ج=3 + ف=80 + ر=200) - كبير</div>
+            <div class="example-item" onclick="testNumber(92, 'big')">الرقم 92 → "محمد" (م=40 + ح=8 + م=40 + د=4) - كبير</div>
+            <div class="example-item" onclick="testWord('إي', 'big')">الكلمة "إي" → 11 - كبير</div>
+            <div class="example-item" onclick="testWord('محمد', 'big')">الكلمة "محمد" → 92 - كبير</div>
+        </section>
+        
+        <div class="tables-grid">
+            <!-- جدول الحساب الكبير -->
+            <div class="table-container">
+                <h3 style="color: #8b4513; text-align: center; margin: 15px; padding: 10px; background: #f9f3e9; border-radius: 8px;">📋 جدول الحساب الكبير (الأبجدي)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الحرف</th>
+                            <th>القيمة</th>
+                            <th>الحرف</th>
+                            <th>القيمة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="arabic-letter">أ</span></td>
+                            <td>1</td>
+                            <td><span class="arabic-letter">ب</span></td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ج</span></td>
+                            <td>3</td>
+                            <td><span class="arabic-letter">د</span></td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">هـ</span></td>
+                            <td>5</td>
+                            <td><span class="arabic-letter">و</span></td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ز</span></td>
+                            <td>7</td>
+                            <td><span class="arabic-letter">ح</span></td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ط</span></td>
+                            <td>9</td>
+                            <td><span class="arabic-letter">ي</span></td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ك</span></td>
+                            <td>20</td>
+                            <td><span class="arabic-letter">ل</span></td>
+                            <td>30</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">م</span></td>
+                            <td>40</td>
+                            <td><span class="arabic-letter">ن</span></td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">س</span></td>
+                            <td>60</td>
+                            <td><span class="arabic-letter">ع</span></td>
+                            <td>70</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ف</span></td>
+                            <td>80</td>
+                            <td><span class="arabic-letter">ص</span></td>
+                            <td>90</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ق</span></td>
+                            <td>100</td>
+                            <td><span class="arabic-letter">ر</span></td>
+                            <td>200</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ش</span></td>
+                            <td>300</td>
+                            <td><span class="arabic-letter">ت</span></td>
+                            <td>400</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ث</span></td>
+                            <td>500</td>
+                            <td><span class="arabic-letter">خ</span></td>
+                            <td>600</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ذ</span></td>
+                            <td>700</td>
+                            <td><span class="arabic-letter">ض</span></td>
+                            <td>800</td>
+                        </tr>
+                        <tr>
+                            <td><span class="arabic-letter">ظ</span></td>
+                            <td>900</td>
+                            <td><span class="arabic-letter">غ</span></td>
+                            <td>1000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- جدول الحساب الأوسط -->
+            <div class="table-container">
+                <h3 style="color: #8b4513; text-align: center; margin: 15px; padding: 10px; background: #f9f3e9; border-radius: 8px;">📋 جدول الحساب الأوسط</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الحرف</th>
+                            <th>القيمة</th>
+                            <th>الحرف</th>
+                            <th>القيمة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>أ</td><td>1</td><td>ب</td><td>2</td></tr>
+                        <tr><td>ج</td><td>3</td><td>د</td><td>4</td></tr>
+                        <tr><td>هـ</td><td>5</td><td>و</td><td>1</td></tr>
+                        <tr><td>ز</td><td>2</td><td>ح</td><td>3</td></tr>
+                        <tr><td>ط</td><td>4</td><td>ي</td><td>5</td></tr>
+                        <tr><td>ك</td><td>1</td><td>ل</td><td>2</td></tr>
+                        <tr><td>م</td><td>3</td><td>ن</td><td>4</td></tr>
+                        <tr><td>س</td><td>5</td><td>ع</td><td>1</td></tr>
+                        <tr><td>ف</td><td>2</td><td>ص</td><td>3</td></tr>
+                        <tr><td>ق</td><td>4</td><td>ر</td><td>5</td></tr>
+                        <tr><td>ش</td><td>1</td><td>ت</td><td>2</td></tr>
+                        <tr><td>ث</td><td>3</td><td>خ</td><td>4</td></tr>
+                        <tr><td>ذ</td><td>5</td><td>ض</td><td>1</td></tr>
+                        <tr><td>ظ</td><td>2</td><td>غ</td><td>3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- جدول الحساب الصغير -->
+            <div class="table-container">
+                <h3 style="color: #8b4513; text-align: center; margin: 15px; padding: 10px; background: #f9f3e9; border-radius: 8px;">📋 جدول الحساب الصغير (الأصغر)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الحرف</th>
+                            <th>القيمة</th>
+                            <th>الحرف</th>
+                            <th>القيمة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>أ</td><td>1</td><td>ب</td><td>2</td></tr>
+                        <tr><td>ج</td><td>3</td><td>د</td><td>4</td></tr>
+                        <tr><td>هـ</td><td>5</td><td>و</td><td>6</td></tr>
+                        <tr><td>ز</td><td>7</td><td>ح</td><td>8</td></tr>
+                        <tr><td>ط</td><td>9</td><td>ي</td><td>1</td></tr>
+                        <tr><td>ك</td><td>2</td><td>ل</td><td>3</td></tr>
+                        <tr><td>م</td><td>4</td><td>ن</td><td>5</td></tr>
+                        <tr><td>س</td><td>6</td><td>ع</td><td>7</td></tr>
+                        <tr><td>ف</td><td>8</td><td>ص</td><td>9</td></tr>
+                        <tr><td>ق</td><td>1</td><td>ر</td><td>2</td></tr>
+                        <tr><td>ش</td><td>3</td><td>ت</td><td>4</td></tr>
+                        <tr><td>ث</td><td>5</td><td>خ</td><td>6</td></tr>
+                        <tr><td>ذ</td><td>7</td><td>ض</td><td>8</td></tr>
+                        <tr><td>ظ</td><td>9</td><td>غ</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <section class="calculator">
+            <h2>🧮 مقارنة النتائج بالطرق الثلاث</h2>
+            <p>أدخل كلمة أو نصاً للحصول على قيمه بالطرق الثلاث معاً:</p>
+            
+            <div class="input-section">
+                <input type="text" id="comparisonInput" placeholder="أدخل كلمة أو نص للمقارنة...">
+                <div class="button-group">
+                    <button id="compareBtn" class="btn-primary">قارن بالطرق الثلاث</button>
+                    <button id="clearBtn" class="btn-tertiary">مسح الكل</button>
+                </div>
+            </div>
+            
+            <div class="results-grid" id="comparisonResults">
+                <!-- سيتم ملؤها بالنتائج -->
+                <div class="result-card">
+                    <h4>📏 الحساب الكبير</h4>
+                    <div style="font-size: 1.1rem; color: #666; margin: 15px 0;">أدخل نصاً للمقارنة</div>
+                </div>
+                <div class="result-card">
+                    <h4>📐 الحساب الأوسط</h4>
+                    <div style="font-size: 1.1rem; color: #666; margin: 15px 0;">أدخل نصاً للمقارنة</div>
+                </div>
+                <div class="result-card">
+                    <h4>📏 الحساب الصغير</h4>
+                    <div style="font-size: 1.1rem; color: #666; margin: 15px 0;">أدخل نصاً للمقارنة</div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="footer">
+            <p>© 2024 حاسبة الجمل المتكاملة - نظام الاستنطاق والحسابات الثلاثة</p>
+            <p>📚 نظام متكامل للتحويل بين الأرقام والحروف بطرق الحساب المختلفة</p>
+        </div>
+    </div>
+
+    <script>
+        // جداول القيم للطرق الثلاث
+        const gematriaValues = {
+            big: { // الحساب الكبير (الأبجدي)
+                'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1, 'ء': 1,
+                'ب': 2,
+                'ج': 3,
+                'د': 4,
+                'ه': 5, 'ة': 5,
+                'و': 6, 'ؤ': 6,
+                'ز': 7,
+                'ح': 8,
+                'ط': 9,
+                'ي': 10, 'ى': 10, 'ئ': 10,
+                'ك': 20, 'ک': 20,
+                'ل': 30,
+                'م': 40,
+                'ن': 50,
+                'س': 60,
+                'ع': 70,
+                'ف': 80,
+                'ص': 90,
+                'ق': 100,
+                'ر': 200,
+                'ش': 300,
+                'ت': 400,
+                'ث': 500,
+                'خ': 600,
+                'ذ': 700,
+                'ض': 800,
+                'ظ': 900,
+                'غ': 1000
+            },
+            
+            medium: { // الحساب الأوسط
+                'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1, 'ء': 1,
+                'ب': 2,
+                'ج': 3,
+                'د': 4,
+                'ه': 5, 'ة': 5,
+                'و': 1, 'ؤ': 1,
+                'ز': 2,
+                'ح': 3,
+                'ط': 4,
+                'ي': 5, 'ى': 5, 'ئ': 5,
+                'ك': 1, 'ک': 1,
+                'ل': 2,
+                'م': 3,
+                'ن': 4,
+                'س': 5,
+                'ع': 1,
+                'ف': 2,
+                'ص': 3,
+                'ق': 4,
+                'ر': 5,
+                'ش': 1,
+                'ت': 2,
+                'ث': 3,
+                'خ': 4,
+                'ذ': 5,
+                'ض': 1,
+                'ظ': 2,
+                'غ': 3
+            },
+            
+            small: { // الحساب الصغير (الأصغر)
+                'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1, 'ء': 1,
+                'ب': 2,
+                'ج': 3,
+                'د': 4,
+                'ه': 5, 'ة': 5,
+                'و': 6, 'ؤ': 6,
+                'ز': 7,
+                'ح': 8,
+                'ط': 9,
+                'ي': 1, 'ى': 1, 'ئ': 1,
+                'ك': 2, 'ک': 2,
+                'ل': 3,
+                'م': 4,
+                'ن': 5,
+                'س': 6,
+                'ع': 7,
+                'ف': 8,
+                'ص': 9,
+                'ق': 1,
+                'ر': 2,
+                'ش': 3,
+                'ت': 4,
+                'ث': 5,
+                'خ': 6,
+                'ذ': 7,
+                'ض': 8,
+                'ظ': 9,
+                'غ': 1
+            }
+        };
+
+        // قاعدة بيانات الكلمات المشهورة (للحساب الكبير)
+        const famousWords = [
+            // كلمات من أمثلة الطلب
+            {word: "إي", value: 11, meaning: "أ=1 + ي=10"},
+            {word: "دي", value: 14, meaning: "د=4 + ي=10"},
+            {word: "ألق", value: 111, meaning: "أ=1 + ل=30 + ق=80"},
+            {word: "جفر", value: 283, meaning: "ج=3 + ف=80 + ر=200"},
+            
+            // أسماء الأنبياء والمشاهير
+            {word: "محمد", value: 92, meaning: "م=40 + ح=8 + م=40 + د=4"},
+            {word: "أحمد", value: 53, meaning: "أ=1 + ح=8 + م=40 + د=4"},
+            {word: "علي", value: 110, meaning: "ع=70 + ل=30 + ي=10"},
+            {word: "فاطمة", value: 135, meaning: "ف=80 + ا=1 + ط=9 + م=40 + ة=5"},
+            {word: "حسن", value: 118, meaning: "ح=8 + س=60 + ن=50"},
+            {word: "حسين", value: 128, meaning: "ح=8 + س=60 + ي=10 + ن=50"},
+            {word: "موسى", value: 116, meaning: "م=40 + و=6 + س=60 + ى=10"},
+            {word: "عيسى", value: 120, meaning: "ع=70 + ي=10 + س=60 + ى=10"},
+            {word: "إبراهيم", value: 211, meaning: "إ=1 + ب=2 + ر=200 + ا=1 + ه=5 + ي=10 + م=40"},
+            
+            // كلمات دينية
+            {word: "الله", value: 66, meaning: "ا=1 + ل=30 + ل=30 + ه=5"},
+            {word: "رحمن", value: 298, meaning: "ر=200 + ح=8 + م=40 + ن=50"},
+            {word: "رحيم", value: 258, meaning: "ر=200 + ح=8 + ي=10 + م=40"},
+            
+            // كلمات عامة
+            {word: "كتاب", value: 423, meaning: "ك=20 + ت=400 + ا=1 + ب=2"},
+            {word: "قلم", value: 140, meaning: "ق=100 + ل=30 + م=40"},
+            {word: "علم", value: 150, meaning: "ع=70 + ل=30 + م=40"},
+            {word: "نور", value: 256, meaning: "ن=50 + و=6 + ر=200"},
+            {word: "حب", value: 8, meaning: "ح=8 + ب=2"},
+            {word: "سلام", value: 131, meaning: "س=60 + ل=30 + ا=1 + م=40"},
+            
+            // أرقاب مهمة أخرى
+            {word: "يا", value: 11, meaning: "ي=10 + ا=1"},
+            {word: "لا", value: 31, meaning: "ل=30 + ا=1"},
+            {word: "بل", value: 32, meaning: "ب=2 + ل=30"},
+            {word: "لكن", value: 90, meaning: "ل=30 + ك=20 + ن=50"},
+            {word: "إن", value: 51, meaning: "إ=1 + ن=50"},
+            {word: "أن", value: 51, meaning: "أ=1 + ن=50"},
+            {word: "كان", value: 91, meaning: "ك=20 + ا=1 + ن=50"},
+            {word: "يكون", value: 121, meaning: "ي=10 + ك=20 + و=6 + ن=50"},
+        ];
+
+        // عناصر DOM
+        const wordInput = document.getElementById('wordInput');
+        const numberInput = document.getElementById('numberInput');
+        const comparisonInput = document.getElementById('comparisonInput');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const calculateAllBtn = document.getElementById('calculateAllBtn');
+        const convertNumberBtn = document.getElementById('convertNumberBtn');
+        const findAllMethodsBtn = document.getElementById('findAllMethodsBtn');
+        const compareBtn = document.getElementById('compareBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const wordResult = document.getElementById('wordResult');
+        const numberResult = document.getElementById('numberResult');
+        const comparisonResults = document.getElementById('comparisonResults');
+        
+        // أزرار اختيار الطريقة
+        const methodBtns = document.querySelectorAll('[data-method]');
+        const methodNumBtns = document.querySelectorAll('[data-method-num]');
+        
+        // الطرق الحالية
+        let currentMethod = 'big';
+        let currentNumMethod = 'big';
+
+        // تهيئة أزرار الطرق
+        methodBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                methodBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMethod = btn.dataset.method;
+            });
+        });
+        
+        methodNumBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                methodNumBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentNumMethod = btn.dataset.methodNum;
+            });
+        });
+
+        // دالة حساب قيمة كلمة أو نص عربي
+        function calculateWordValue(text, method = 'big') {
+            let total = 0;
+            const letters = [];
+            const values = gematriaValues[method];
+            
+            // تنظيف النص
+            const cleanText = text.replace(/[0-9٠-٩\s]/g, '');
+            
+            if (cleanText.length === 0) {
+                return { total: 0, letters: [] };
+            }
+            
+            for (let char of cleanText) {
+                const value = values[char] || 0;
+                if (value > 0) {
+                    total += value;
+                    letters.push({ char, value });
+                }
+            }
+            
+            return { total, letters };
+        }
+
+        // دالة البحث عن كلمات تساوي قيمة معينة (للاستنطاق)
+        function findWordsByValue(value, method = 'big') {
+            if (method === 'big') {
+                // للحساب الكبير نستخدم قاعدة البيانات
+                return famousWords.filter(item => item.value === value);
+            } else {
+                // للطرق الأخرى نحتاج لحساب قيمة كل كلمة
+                const results = [];
+                
+                famousWords.forEach(item => {
+                    const { total } = calculateWordValue(item.word, method);
+                    if (total === value) {
+                        results.push({
+                            word: item.word,
+                            value: total,
+                            meaning: item.meaning
+                        });
+                    }
+                });
+                
+                return results;
+            }
+        }
+
+        // دالة استنطاق الرقم (تحويل الرقم إلى حروف)
+        function pronounceNumber(number, method = 'big') {
+            const values = gematriaValues[method];
+            
+            // نحتاج إلى خوارزمية للعثور على تركيبات الحروف التي مجموعها يساوي الرقم
+            // هذه نسخة مبسطة للعثور على تركيبات بسيطة
+            
+            const combinations = [];
+            
+            // تحويل القيم إلى مصفوفة للبحث
+            const valueEntries = Object.entries(values);
+            
+            // البحث عن حرف واحد يساوي الرقم
+            for (const [char, val] of valueEntries) {
+                if (val === number) {
+                    combinations.push({
+                        word: char,
+                        calculation: `${char}=${val}`,
+                        letters: [{char, value: val}]
+                    });
+                }
+            }
+            
+            // البحث عن حرفين يساويان الرقم
+            for (let i = 0; i < valueEntries.length; i++) {
+                const [char1, val1] = valueEntries[i];
+                for (let j = i; j < valueEntries.length; j++) {
+                    const [char2, val2] = valueEntries[j];
+                    if (val1 + val2 === number) {
+                        combinations.push({
+                            word: char1 + char2,
+                            calculation: `${char1}=${val1} + ${char2}=${val2}`,
+                            letters: [
+                                {char: char1, value: val1},
+                                {char: char2, value: val2}
+                            ]
+                        });
+                    }
+                }
+            }
+            
+            // البحث عن ثلاثة أحرف تساوي الرقم (لأرقام مثل 111)
+            for (let i = 0; i < valueEntries.length; i++) {
+                const [char1, val1] = valueEntries[i];
+                for (let j = i; j < valueEntries.length; j++) {
+                    const [char2, val2] = valueEntries[j];
+                    for (let k = j; k < valueEntries.length; k++) {
+                        const [char3, val3] = valueEntries[k];
+                        if (val1 + val2 + val3 === number) {
+                            combinations.push({
+                                word: char1 + char2 + char3,
+                                calculation: `${char1}=${val1} + ${char2}=${val2} + ${char3}=${val3}`,
+                                letters: [
+                                    {char: char1, value: val1},
+                                    {char: char2, value: val2},
+                                    {char: char3, value: val3}
+                                ]
+                            });
+                        }
+                    }
+                }
+            }
+            
+            return combinations;
+        }
+
+        // دالة تحويل كلمة إلى رقم
+        function convertWordToNumber() {
+            const word = wordInput.value.trim();
+            if (!word) {
+                showResult(wordResult, 'يرجى إدخال كلمة أو نص عربي', 'error');
+                return;
+            }
+            
+            const { total, letters } = calculateWordValue(word, currentMethod);
+            
+            if (letters.length === 0) {
+                showResult(wordResult, 'لم يتم العثور على حروف عربية في النص', 'error');
+                return;
+            }
+            
+            const methodName = getMethodName(currentMethod);
+            
+            let resultHTML = `
+                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #d4a762;">
+                    <div style="font-size: 1.4rem; color: #8b4513; margin-bottom: 10px;">🔤 تحويل الكلمة إلى رقم (${methodName})</div>
+                    <div>الكلمة: <strong>"${word}"</strong></div>
+                </div>
+                
+                <div class="letters-breakdown">
+            `;
+            
+            letters.forEach(letter => {
+                resultHTML += `
+                    <div class="letter-item">
+                        <div class="letter-char">${letter.char}</div>
+                        <div class="letter-value">${letter.value}</div>
+                    </div>
+                `;
+            });
+            
+            resultHTML += `</div>`;
+            
+            // حساب العملية
+            const calculation = letters.map(l => l.value).join(' + ');
+            resultHTML += `
+                <div class="calculation-steps">
+                    <div style="font-weight: bold; color: #8b4513;">عملية الحساب:</div>
+                    <div>${calculation} = ${total}</div>
+                </div>
+                
+                <div class="result-value">${total}</div>
+                <div style="font-size: 1.1rem; color: #666;">القيمة العددية الكلية</div>
+            `;
+            
+            wordResult.innerHTML = resultHTML;
+        }
+
+        // دالة استنطاق الرقم
+        function pronounceNumberToWords() {
+            const numberStr = numberInput.value.trim();
+            if (!numberStr) {
+                showResult(numberResult, 'يرجى إدخال رقم', 'error');
+                return;
+            }
+            
+            const numberValue = parseInt(numberStr, 10);
+            if (isNaN(numberValue) || numberValue <= 0) {
+                showResult(numberResult, 'الرجاء إدخال رقم صحيح موجب', 'error');
+                return;
+            }
+            
+            const methodName = getMethodName(currentNumMethod);
+            
+            // البحث عن تركيبات الحروف
+            const combinations = pronounceNumber(numberValue, currentNumMethod);
+            
+            // البحث عن كلمات معروفة
+            const knownWords = findWordsByValue(numberValue, currentNumMethod);
+            
+            let resultHTML = `
+                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #d4a762;">
+                    <div style="font-size: 1.4rem; color: #2d5a8b; margin-bottom: 10px;">🔢 استنطاق الرقم (${methodName})</div>
+                    <div>الرقم: <strong>${numberValue}</strong></div>
+                </div>
+            `;
+            
+            if (combinations.length > 0 || knownWords.length > 0) {
+                // عرض الكلمات المعروفة أولاً
+                if (knownWords.length > 0) {
+                    resultHTML += `
+                        <div style="margin-bottom: 20px;">
+                            <div style="font-weight: bold; color: #2d5a8b; margin-bottom: 10px;">🔍 كلمات معروفة:</div>
+                            <div style="display: grid; gap: 10px;">
+                    `;
+                    
+                    knownWords.forEach(item => {
+                        resultHTML += `
+                            <div style="background: linear-gradient(to left, #e6f2ff, #d9e9ff); padding: 15px; border-radius: 8px; border-right: 4px solid #3a6ca8;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-size: 1.8rem; font-weight: bold; color: #2d5a8b;">${item.word}</div>
+                                        <div style="font-size: 1rem; color: #666;">${item.meaning}</div>
+                                    </div>
+                                    <button onclick="testWord('${item.word}', '${currentNumMethod}')" style="padding: 8px 15px; background: #2d5a8b; color: white; border: none; border-radius: 5px; cursor: pointer;">تحقق</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    resultHTML += `</div></div>`;
+                }
+                
+                // عرض التركيبات الممكنة
+                if (combinations.length > 0) {
+                    resultHTML += `
+                        <div style="margin-bottom: 20px;">
+                            <div style="font-weight: bold; color: #2d5a8b; margin-bottom: 10px;">🧩 تركيبات حروف ممكنة:</div>
+                            <div style="display: grid; gap: 10px;">
+                    `;
+                    
+                    combinations.slice(0, 10).forEach(combo => {
+                        resultHTML += `
+                            <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #3a6ca8;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-size: 1.8rem; font-weight: bold; color: #2d5a8b;">${combo.word}</div>
+                                        <div style="font-size: 1rem; color: #666;">${combo.calculation}</div>
+                                    </div>
+                                    <button onclick="testWord('${combo.word}', '${currentNumMethod}')" style="padding: 8px 15px; background: #2d5a8b; color: white; border: none; border-radius: 5px; cursor: pointer;">تحقق</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    resultHTML += `</div></div>`;
+                }
+            } else {
+                resultHTML += `
+                    <div style="text-align: center; padding: 30px;">
+                        <div style="font-size: 4rem; color: #2d5a8b; margin-bottom: 20px;">${numberValue}</div>
+                        <div style="font-size: 1.2rem; color: #666; margin-bottom: 20px;">لم يتم العثور على تركيبات حروف تساوي هذا الرقم</div>
+                        <div style="color: #888;">جرب تغيير طريقة الحساب أو البحث عن رقم أصغر</div>
+                    </div>
+                `;
+            }
+            
+            numberResult.innerHTML = resultHTML;
+        }
+
+        // دالة حساب القيمة بالطرق الثلاث
+        function calculateAllMethods() {
+            const word = wordInput.value.trim();
+            if (!word) {
+                showResult(wordResult, 'يرجى إدخال كلمة أو نص عربي', 'error');
+                return;
+            }
+            
+            const methods = ['big', 'medium', 'small'];
+            let resultHTML = `
+                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #d4a762;">
+                    <div style="font-size: 1.4rem; color: #8b4513; margin-bottom: 10px;">📊 مقارنة النتائج بالطرق الثلاث</div>
+                    <div>الكلمة: <strong>"${word}"</strong></div>
+                </div>
+                
+                <div style="display: grid; gap: 20px; margin-top: 20px;">
+            `;
+            
+            methods.forEach(method => {
+                const { total, letters } = calculateWordValue(word, method);
+                const methodName = getMethodName(method);
+                
+                resultHTML += `
+                    <div style="background: #f5efe0; padding: 20px; border-radius: 10px; border-right: 4px solid #8b4513;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div style="font-size: 1.3rem; font-weight: bold; color: #8b4513;">${methodName}</div>
+                            <div style="font-size: 2rem; font-weight: bold; color: #8b4513;">${total}</div>
+                        </div>
+                        <div style="font-size: 1rem; color: #666;">
+                            الحروف: ${letters.map(l => `${l.char}(${l.value})`).join(' + ')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultHTML += `</div>`;
+            wordResult.innerHTML = resultHTML;
+        }
+
+        // دالة البحث بالطرق الثلاث لاستنطاق رقم
+        function findAllMethodsForNumber() {
+            const numberStr = numberInput.value.trim();
+            if (!numberStr) {
+                showResult(numberResult, 'يرجى إدخال رقم', 'error');
+                return;
+            }
+            
+            const numberValue = parseInt(numberStr, 10);
+            if (isNaN(numberValue) || numberValue <= 0) {
+                showResult(numberResult, 'الرجاء إدخال رقم صحيح موجب', 'error');
+                return;
+            }
+            
+            const methods = ['big', 'medium', 'small'];
+            let resultHTML = `
+                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #d4a762;">
+                    <div style="font-size: 1.4rem; color: #2d5a8b; margin-bottom: 10px;">🔍 استنطاق الرقم بالطرق الثلاث</div>
+                    <div>الرقم: <strong>${numberValue}</strong></div>
+                </div>
+                
+                <div style="display: grid; gap: 20px; margin-top: 20px;">
+            `;
+            
+            methods.forEach(method => {
+                const methodName = getMethodName(method);
+                const combinations = pronounceNumber(numberValue, method);
+                
+                resultHTML += `
+                    <div style="background: linear-gradient(to left, #e6f2ff, #d9e9ff); padding: 20px; border-radius: 10px; border-right: 4px solid #3a6ca8;">
+                        <div style="font-size: 1.3rem; font-weight: bold; color: #3a6ca8; margin-bottom: 15px;">${methodName}</div>
+                `;
+                
+                if (combinations.length > 0) {
+                    resultHTML += `<div style="display: grid; gap: 10px;">`;
+                    
+                    combinations.slice(0, 3).forEach(combo => {
+                        resultHTML += `
+                            <div style="background: white; padding: 10px; border-radius: 6px; border: 1px solid #3a6ca8;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #2d5a8b; text-align: center;">${combo.word}</div>
+                                <div style="font-size: 0.9rem; color: #666; text-align: center;">${combo.calculation}</div>
+                            </div>
+                        `;
+                    });
+                    
+                    resultHTML += `</div>`;
+                } else {
+                    resultHTML += `
+                        <div style="text-align: center; padding: 15px; color: #666;">
+                            لا توجد تركيبات حروف لهذا الرقم
+                        </div>
+                    `;
+                }
+                
+                resultHTML += `</div>`;
+            });
+            
+            resultHTML += `</div>`;
+            numberResult.innerHTML = resultHTML;
+        }
+
+        // دالة مقارنة النتائج بالطرق الثلاث
+        function compareMethods() {
+            const word = comparisonInput.value.trim();
+            if (!word) {
+                showComparisonResults('يرجى إدخال كلمة أو نص للمقارنة', 'error');
+                return;
+            }
+            
+            const methods = ['big', 'medium', 'small'];
+            const results = [];
+            
+            methods.forEach(method => {
+                const { total, letters } = calculateWordValue(word, method);
+                results.push({
+                    method: method,
+                    name: getMethodName(method),
+                    total: total,
+                    letters: letters
+                });
+            });
+            
+            // تحديث واجهة المقارنة
+            updateComparisonResults(results, word);
+        }
+
+        // دالة تحديث نتائج المقارنة
+        function updateComparisonResults(results, word) {
+            let html = '';
+            
+            results.forEach(result => {
+                html += `
+                    <div class="result-card">
+                        <h4>${result.name}</h4>
+                        <div style="font-size: 3rem; font-weight: bold; color: #8b4513; margin: 20px 0;">${result.total}</div>
+                        <div style="font-size: 1.1rem; color: #666; margin-bottom: 15px;">عدد الحروف: ${result.letters.length}</div>
+                        <div class="letters-breakdown">
+                `;
+                
+                result.letters.forEach(letter => {
+                    html += `
+                        <div class="letter-item">
+                            <div class="letter-char">${letter.char}</div>
+                            <div class="letter-value">${letter.value}</div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                        <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #e6d9c5;">
+                            <div style="font-size: 1rem; color: #666;">الحساب: ${result.letters.map(l => l.value).join(' + ')}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            comparisonResults.innerHTML = html;
+        }
+
+        // دالة الحصول على اسم الطريقة
+        function getMethodName(method) {
+            const names = {
+                'big': '📏 الحساب الكبير',
+                'medium': '📐 الحساب الأوسط',
+                'small': '📏 الحساب الصغير'
+            };
+            return names[method] || method;
+        }
+
+        // دالة لعرض رسالة
+        function showResult(element, message, type = 'info') {
+            const colors = {
+                error: '#dc3545',
+                success: '#28a745',
+                info: '#17a2b8'
+            };
+            
+            element.innerHTML = `
+                <div style="color: ${colors[type] || colors.info}; font-size: 1.2rem; text-align: center; padding: 20px;">
+                    ${message}
+                </div>
+            `;
+        }
+
+        // دالة لعرض رسالة في المقارنة
+        function showComparisonResults(message, type = 'info') {
+            const colors = {
+                error: '#dc3545',
+                info: '#17a2b8'
+            };
+            
+            comparisonResults.innerHTML = `
+                <div style="grid-column: 1 / -1; color: ${colors[type] || colors.info}; font-size: 1.2rem; text-align: center; padding: 40px;">
+                    ${message}
+                </div>
+            `;
+        }
+
+        // دالة لاختبار مثال (كلمة)
+        function testWord(word, method = 'big') {
+            // تعيين الطريقة
+            methodBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.method === method) {
+                    btn.classList.add('active');
+                    currentMethod = method;
+                }
+            });
+            
+            wordInput.value = word;
+            convertWordToNumber();
+        }
+
+        // دالة لاختبار مثال (رقم)
+        function testNumber(num, method = 'big') {
+            // تعيين الطريقة
+            methodNumBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.methodNum === method) {
+                    btn.classList.add('active');
+                    currentNumMethod = method;
+                }
+            });
+            
+            numberInput.value = num;
+            pronounceNumberToWords();
+        }
+
+        // دالة مسح الكل
+        function clearAll() {
+            wordInput.value = '';
+            numberInput.value = '';
+            comparisonInput.value = '';
+            wordResult.innerHTML = '<div>🔢 اختر طريقة وأدخل نصاً</div>';
+            numberResult.innerHTML = '<div>🔤 أدخل رقماً للاستنطاق</div>';
+            
+            // إعادة تعيين نتائج المقارنة
+            comparisonResults.innerHTML = `
+                <div class="result-card">
+                    <h4>📏 الحساب الكبير</h4>
+                    <div style="font-size: 1.1rem; color: #666; margin: 15px 0;">أدخل نصاً للمقارنة</div>
+                </div>
+                <div class="result-card">
+                    <h4>📐 الحساب الأوسط</h4>
+                    <div style="font-size: 1.1rem; color: #666; margin: 15px 0;">أدخل نصاً للمقارنة</div>
+                </div>
+                <div class="result-card">
+                    <h4>📏 الحساب الصغير</h4>
+                    <div style="font-size: 1.1rem; color: #666; margin: 15px 0;">أدخل نصاً للمقارنة</div>
+                </div>
+            `;
+        }
+
+        // أحداث المستخدم
+        calculateBtn.addEventListener('click', convertWordToNumber);
+        calculateAllBtn.addEventListener('click', calculateAllMethods);
+        convertNumberBtn.addEventListener('click', pronounceNumberToWords);
+        findAllMethodsBtn.addEventListener('click', findAllMethodsForNumber);
+        compareBtn.addEventListener('click', compareMethods);
+        clearBtn.addEventListener('click', clearAll);
+
+        // السماح بالحساب عند الضغط على Enter
+        wordInput.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') convertWordToNumber();
+        });
+        
+        numberInput.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') pronounceNumberToWords();
+        });
+        
+        comparisonInput.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') compareMethods();
+        });
+
+        // مثال توضيحي عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            // تعبئة الأمثلة التوضيحية
+            wordInput.value = "إي";
+            numberInput.value = "11";
+            comparisonInput.value = "محمد";
+            
+            // تشغيل الحسابات بعد تأخير بسيط
+            setTimeout(() => {
+                convertWordToNumber();
+                pronounceNumberToWords();
+                compareMethods();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
